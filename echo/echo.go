@@ -4,7 +4,7 @@ package monitorioecho
 import (
 	"github.com/labstack/echo/v4"
 
-	"github.com/monitor-io/monitorio-go"
+	monitorio "github.com/monitor-io/monitorio-go/v2"
 )
 
 // New returns middleware that gives every request its own Monitor.io scope,

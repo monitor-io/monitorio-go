@@ -68,7 +68,7 @@ jobs:
           VERSION: v${{ steps.version.outputs.version }}
         run: |
           for mod in $(find . -mindepth 2 -name go.mod -not -path './.git/*' -exec dirname {} \; | sort); do
-            required="$(cd "${mod}" && go list -m -f '{{.Version}}' github.com/monitor-io/monitorio-go)"
+            required="$(cd "${mod}" && go list -m -f '{{.Version}}' github.com/monitor-io/monitorio-go/v2)"
             newest="$(printf '%s\n%s\n' "${VERSION}" "${required}" | sort -V | tail -n 1)"
             [ "${newest}" = "${VERSION}" ] \
               || { echo "${mod} requires core ${required}, which is newer than ${VERSION}"; exit 1; }
@@ -89,7 +89,7 @@ jobs:
       # during that time. This step is green when an application can get the
       # release, which is when the integration modules can be tagged.
       - name: Wait until the module proxy serves the release
-        run: .github/scripts/wait-for-module.sh github.com/monitor-io/monitorio-go "v${{ steps.version.outputs.version }}"
+        run: .github/scripts/wait-for-module.sh github.com/monitor-io/monitorio-go/v2 "v${{ steps.version.outputs.version }}"
 
   integration:
     # An integration module: a tag such as gin/v0.1.0 releases the module in

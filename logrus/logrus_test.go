@@ -10,9 +10,9 @@ import (
 
 	"github.com/sirupsen/logrus"
 
-	"github.com/monitor-io/monitorio-go"
 	monitoriologrus "github.com/monitor-io/monitorio-go/logrus"
-	"github.com/monitor-io/monitorio-go/monitoriotest"
+	monitorio "github.com/monitor-io/monitorio-go/v2"
+	"github.com/monitor-io/monitorio-go/v2/monitoriotest"
 )
 
 func TestBreadcrumbsAndOptInEvent(t *testing.T) {

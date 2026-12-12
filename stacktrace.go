@@ -181,7 +181,7 @@ func toFrames(all []runtime.Frame) []frame {
 
 // ownModule is the import path prefix of this SDK's packages and of its
 // integration modules.
-var ownModule = ownPackage + "/"
+var ownModule = strings.TrimSuffix(ownPackage, "/v2") + "/"
 
 func isOwnPackage(pkg string) bool {
 	return pkg == ownPackage || strings.HasPrefix(pkg, ownModule)

@@ -19,7 +19,7 @@
 set -euo pipefail
 
 module_dir=${1:?usage: consumer-build.sh <module directory>}
-core=github.com/monitor-io/monitorio-go
+core=github.com/monitor-io/monitorio-go/v2
 root=$(cd "$(dirname "$0")/../.." && pwd)
 src="${root}/${module_dir}"
 [ -f "${src}/go.mod" ] || { echo "${module_dir} is not a module directory"; exit 2; }

@@ -8,9 +8,9 @@ import (
 
 	"github.com/gofiber/fiber/v2"
 
-	"github.com/monitor-io/monitorio-go"
 	monitoriofiber "github.com/monitor-io/monitorio-go/fiber"
-	"github.com/monitor-io/monitorio-go/monitoriotest"
+	monitorio "github.com/monitor-io/monitorio-go/v2"
+	"github.com/monitor-io/monitorio-go/v2/monitoriotest"
 )
 
 // fasthttp serves connections on pooled worker goroutines, so the worker

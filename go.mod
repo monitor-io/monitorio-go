@@ -1,4 +1,4 @@
-module github.com/monitor-io/monitorio-go
+module github.com/monitor-io/monitorio-go/v2
 
 go 1.21
 

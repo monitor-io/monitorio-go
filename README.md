@@ -18,7 +18,7 @@ In this guide:
 ## Installation
 
 ```
-go get github.com/monitor-io/monitorio-go
+go get github.com/monitor-io/monitorio-go/v2
 ```
 
 The package requires Go 1.21 or later and depends only on `gopkg.in/yaml.v3`.
@@ -30,7 +30,7 @@ The package requires Go 1.21 or later and depends only on `gopkg.in/yaml.v3`.
 ```go
 package main
 
-import "github.com/monitor-io/monitorio-go"
+import "github.com/monitor-io/monitorio-go/v2"
 
 func main() {
     // your api keys can found here - https://monitor.io/settings/api
@@ -250,7 +250,7 @@ The route comes from `Request.Pattern` (Go 1.23 and later, set by `http.ServeMux
 | Fiber v3 | `github.com/monitor-io/monitorio-go/fiberv3` | `app.Use(recover.New(), monitoriofiberv3.New())` |
 | Laravel Go | `github.com/monitor-io/monitorio-go/laravel` | `web.Errors{Report: monitoriolaravel.Report}` and `monitoriolaravel.Middleware{}`, see below |
 
-Each integration module is versioned on its own and requires the core release that has the APIs it uses, `v1.0.0` or later; `go get` of the module brings it in.
+Each integration module is versioned on its own and requires the core release that has the APIs it uses, `v2.2.0` or later; `go get` of the module brings it in.
 
 Echo v5 and Fiber v3 are new major versions with their own import paths. Use the Monitor.io module and the framework packages of the same major version; a `v4` or `v2` import next to `echov5` or `fiberv3` does not compile:
 
@@ -615,9 +615,9 @@ A ping or an error event that gets no HTTP response from Monitor.io's first inge
 
 ## Migrating from cronitor-go
 
-`github.com/monitor-io/monitorio-go` is the Monitor.io successor to `github.com/cronitorio/cronitor-go/v2`:
+`github.com/monitor-io/monitorio-go/v2` is the Monitor.io successor to `github.com/cronitorio/cronitor-go/v2`:
 
-- **Module and package name:** Run `go get github.com/monitor-io/monitorio-go` and update imports from `github.com/cronitorio/cronitor-go/v2` to `github.com/monitor-io/monitorio-go` (package `monitorio`). Integration submodules move from `github.com/cronitorio/cronitor-go/<mod>` (`cronitor<mod>`) to `github.com/monitor-io/monitorio-go/<mod>` (`monitorio<mod>`), and `cronitortest` moves to `monitoriotest`.
+- **Module and package name:** Run `go get github.com/monitor-io/monitorio-go/v2` and update imports from `github.com/cronitorio/cronitor-go/v2` to `github.com/monitor-io/monitorio-go/v2` (package `monitorio`). Integration submodules move from `github.com/cronitorio/cronitor-go/<mod>` (`cronitor<mod>`) to `github.com/monitor-io/monitorio-go/<mod>` (`monitorio<mod>`), and `cronitortest` moves to `monitoriotest`.
 - **Environment variables:** Every `MONITORIO_*` variable automatically falls back to its legacy `CRONITOR_*` counterpart when unset (`MONITORIO_*` wins if both are set).
 - **YAML configuration:** `ReadConfig`, `ValidateConfig`, `ApplyConfig`, and `GenerateConfig` default to `./monitorio.yaml` and fall back to `./cronitor.yaml` when reading if `./monitorio.yaml` is not present.
 - **Hosts and API version headers:** Requests default to `https://monitor.io/api/monitors` and `https://ingest.monitor.io` (with regional fallback to `cronitor.link`), and `APIVersion` sends both `Monitorio-Version` and `Cronitor-Version`.

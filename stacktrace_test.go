@@ -34,7 +34,7 @@ func TestStackIsOldestFirstWithoutSDKAndRuntimeFrames(t *testing.T) {
 	if inner.Function != "stackInner" || outer.Function != "stackOuter" {
 		t.Fatalf("the capture site should be last and its caller before it, got %q after %q", inner.Function, outer.Function)
 	}
-	if inner.Module != "github.com/monitor-io/monitorio-go" || inner.Filename != "github.com/monitor-io/monitorio-go/stacktrace_test.go" {
+	if inner.Module != "github.com/monitor-io/monitorio-go/v2" || inner.Filename != "github.com/monitor-io/monitorio-go/v2/stacktrace_test.go" {
 		t.Errorf("unexpected module %q and filename %q", inner.Module, inner.Filename)
 	}
 	if !filepath.IsAbs(inner.AbsPath) || filepath.Base(inner.AbsPath) != "stacktrace_test.go" || inner.Lineno == 0 || !inner.InApp {
@@ -66,9 +66,9 @@ func TestDeepStackKeepsBothEnds(t *testing.T) {
 func TestSplitFunction(t *testing.T) {
 	cases := map[string][2]string{
 		"main.main": {"main", "main"},
-		"github.com/acme/app/jobs.(*Runner).Run.func1":   {"github.com/acme/app/jobs", "(*Runner).Run.func1"},
-		"gopkg.in/yaml%2ev3.Marshal":                     {"gopkg.in/yaml.v3", "Marshal"},
-		"github.com/monitor-io/monitorio-go.RunJob[...]": {"github.com/monitor-io/monitorio-go", "RunJob[...]"},
+		"github.com/acme/app/jobs.(*Runner).Run.func1":      {"github.com/acme/app/jobs", "(*Runner).Run.func1"},
+		"gopkg.in/yaml%2ev3.Marshal":                        {"gopkg.in/yaml.v3", "Marshal"},
+		"github.com/monitor-io/monitorio-go/v2.RunJob[...]": {"github.com/monitor-io/monitorio-go/v2", "RunJob[...]"},
 		"weird": {"", "weird"},
 	}
 	for name, want := range cases {

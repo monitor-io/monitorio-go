@@ -10,7 +10,7 @@ import (
 	"github.com/gofiber/fiber/v2"
 
 	monitoriofiber "github.com/monitor-io/monitorio-go/fiber"
-	"github.com/monitor-io/monitorio-go/monitoriotest"
+	"github.com/monitor-io/monitorio-go/v2/monitoriotest"
 )
 
 // The integration reads the route while a panic unwinds. It must not

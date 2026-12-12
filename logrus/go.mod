@@ -3,7 +3,7 @@ module github.com/monitor-io/monitorio-go/logrus
 go 1.21
 
 require (
-	github.com/monitor-io/monitorio-go v1.0.0
+	github.com/monitor-io/monitorio-go/v2 v2.2.0
 	github.com/sirupsen/logrus v1.9.3
 )
 
@@ -12,4 +12,4 @@ require (
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
 
-replace github.com/monitor-io/monitorio-go => ../
+replace github.com/monitor-io/monitorio-go/v2 => ../

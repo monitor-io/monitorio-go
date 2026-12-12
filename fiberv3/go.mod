@@ -4,7 +4,7 @@ go 1.26.0
 
 require (
 	github.com/gofiber/fiber/v3 v3.7.0
-	github.com/monitor-io/monitorio-go v1.0.0
+	github.com/monitor-io/monitorio-go/v2 v2.2.0
 )
 
 require (
@@ -26,4 +26,4 @@ require (
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
 
-replace github.com/monitor-io/monitorio-go => ../
+replace github.com/monitor-io/monitorio-go/v2 => ../

@@ -1,15 +1,15 @@
 # Releasing
 
-This repository holds nine Go modules: the core module `github.com/monitor-io/monitorio-go` at the root, and one module per integration in `gin`, `echo`, `echov5`, `fiber`, `fiberv3`, `laravel`, `logrus` and `zap`. Each has its own tags.
+This repository holds nine Go modules: the core module `github.com/monitor-io/monitorio-go/v2` at the root, and one module per integration in `gin`, `echo`, `echov5`, `fiber`, `fiberv3`, `laravel`, `logrus` and `zap`. Each has its own tags.
 
 ## Why the order matters
 
 Every integration module names the core version it needs in the `require` line of its `go.mod`, and has a `replace` directive that points the core at this checkout:
 
 ```
-require github.com/monitor-io/monitorio-go v1.0.0
+require github.com/monitor-io/monitorio-go/v2 v2.2.0
 
-replace github.com/monitor-io/monitorio-go => ../
+replace github.com/monitor-io/monitorio-go/v2 => ../
 ```
 
 The `replace` only works inside this repository. Go ignores it when the module is a dependency of an application, which then gets the core version of the `require` line. So an integration module can only be built by its users once that core version is tagged, and the core is always released first.
@@ -26,7 +26,7 @@ The `replace` only works inside this repository. Go ignores it when the module i
 
    The `Release` workflow tests the module, builds it against the published core, and fails when the core version it requires is not published. Integration modules are versioned on their own, starting at `v0.1.0`; they do not follow the core's version.
 
-The first release of the integration modules needs core `v1.0.0`.
+The first release of the integration modules needs core `v2.2.0`.
 
 ## When an integration needs a new core API
 

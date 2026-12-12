@@ -8,7 +8,7 @@ import (
 
 	"go.uber.org/zap/zapcore"
 
-	"github.com/monitor-io/monitorio-go"
+	monitorio "github.com/monitor-io/monitorio-go/v2"
 )
 
 // Options configures NewCore.

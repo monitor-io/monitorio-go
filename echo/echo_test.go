@@ -12,9 +12,9 @@ import (
 	"github.com/labstack/echo/v4"
 	"github.com/labstack/echo/v4/middleware"
 
-	"github.com/monitor-io/monitorio-go"
 	monitorioecho "github.com/monitor-io/monitorio-go/echo"
-	"github.com/monitor-io/monitorio-go/monitoriotest"
+	monitorio "github.com/monitor-io/monitorio-go/v2"
+	"github.com/monitor-io/monitorio-go/v2/monitoriotest"
 )
 
 func TestPanicIsUnhandledWithRequest(t *testing.T) {

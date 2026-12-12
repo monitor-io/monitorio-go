@@ -7,7 +7,7 @@ import (
 
 	"github.com/gofiber/fiber/v3"
 
-	"github.com/monitor-io/monitorio-go"
+	monitorio "github.com/monitor-io/monitorio-go/v2"
 )
 
 // New returns middleware that gives every request its own Monitor.io scope,

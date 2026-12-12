@@ -9,7 +9,7 @@ import (
 
 	"github.com/sirupsen/logrus"
 
-	"github.com/monitor-io/monitorio-go"
+	monitorio "github.com/monitor-io/monitorio-go/v2"
 )
 
 // Options configures NewHook.

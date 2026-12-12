@@ -11,9 +11,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/monitor-io/monitorio-go"
 	monitoriogin "github.com/monitor-io/monitorio-go/gin"
-	"github.com/monitor-io/monitorio-go/monitoriotest"
+	monitorio "github.com/monitor-io/monitorio-go/v2"
+	"github.com/monitor-io/monitorio-go/v2/monitoriotest"
 )
 
 func TestPanicIsUnhandledWithRequest(t *testing.T) {

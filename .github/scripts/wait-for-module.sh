@@ -9,7 +9,7 @@
 # requests.
 #
 # usage: wait-for-module.sh <module path> <version>
-#        for example wait-for-module.sh github.com/monitor-io/monitorio-go v1.0.0
+#        for example wait-for-module.sh github.com/monitor-io/monitorio-go/v2 v2.2.0
 # WAIT_SECONDS (default 60) and WAIT_ATTEMPTS (default 12) change the timing.
 set -euo pipefail
 

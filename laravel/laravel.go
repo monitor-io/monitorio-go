@@ -9,7 +9,7 @@ import (
 
 	"go.laravel.com/web"
 
-	"github.com/monitor-io/monitorio-go"
+	monitorio "github.com/monitor-io/monitorio-go/v2"
 )
 
 // warned is set once Report has logged that a request did not pass through

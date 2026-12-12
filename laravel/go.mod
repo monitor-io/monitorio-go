@@ -3,7 +3,7 @@ module github.com/monitor-io/monitorio-go/laravel
 go 1.27
 
 require (
-	github.com/monitor-io/monitorio-go v1.0.0
+	github.com/monitor-io/monitorio-go/v2 v2.2.0
 	go.laravel.com v0.3.0
 )
 
@@ -42,4 +42,4 @@ require (
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
 
-replace github.com/monitor-io/monitorio-go => ../
+replace github.com/monitor-io/monitorio-go/v2 => ../

@@ -12,9 +12,9 @@ import (
 	"github.com/gofiber/fiber/v3"
 	"github.com/gofiber/fiber/v3/middleware/recover"
 
-	"github.com/monitor-io/monitorio-go"
 	monitoriofiberv3 "github.com/monitor-io/monitorio-go/fiberv3"
-	"github.com/monitor-io/monitorio-go/monitoriotest"
+	monitorio "github.com/monitor-io/monitorio-go/v2"
+	"github.com/monitor-io/monitorio-go/v2/monitoriotest"
 )
 
 func TestPanicIsUnhandledWithRequest(t *testing.T) {

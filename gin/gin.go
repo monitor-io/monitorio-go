@@ -4,7 +4,7 @@ package monitoriogin
 import (
 	"github.com/gin-gonic/gin"
 
-	"github.com/monitor-io/monitorio-go"
+	monitorio "github.com/monitor-io/monitorio-go/v2"
 )
 
 // New returns middleware that gives every request its own Monitor.io scope,

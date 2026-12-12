@@ -15,9 +15,9 @@ import (
 	"go.laravel.com/routing"
 	"go.laravel.com/web"
 
-	"github.com/monitor-io/monitorio-go"
 	monitoriolaravel "github.com/monitor-io/monitorio-go/laravel"
-	"github.com/monitor-io/monitorio-go/monitoriotest"
+	monitorio "github.com/monitor-io/monitorio-go/v2"
+	"github.com/monitor-io/monitorio-go/v2/monitoriotest"
 )
 
 func TestPanicIsUnhandledWithRequest(t *testing.T) {

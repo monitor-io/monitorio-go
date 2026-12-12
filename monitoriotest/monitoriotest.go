@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/monitor-io/monitorio-go"
+	monitorio "github.com/monitor-io/monitorio-go/v2"
 )
 
 // Server is a local ingest endpoint. NewServer points monitorio.IngestURL and
