@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## 2.2.1
+
+- Clean up remaining test fixtures and docs.
+
 ## 2.2.0
 
 Initial release of the Monitor.io Go SDK (`github.com/monitor-io/monitorio-go/v2`), succeeding `github.com/cronitorio/cronitor-go/v2`.
