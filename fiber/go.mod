@@ -3,8 +3,8 @@ module github.com/monitor-io/monitorio-go/fiber
 go 1.21
 
 require (
-	github.com/monitor-io/monitorio-go v1.0.0
 	github.com/gofiber/fiber/v2 v2.52.16
+	github.com/monitor-io/monitorio-go v1.0.0
 )
 
 require (

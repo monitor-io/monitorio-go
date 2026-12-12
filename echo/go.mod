@@ -3,8 +3,8 @@ module github.com/monitor-io/monitorio-go/echo
 go 1.21
 
 require (
-	github.com/monitor-io/monitorio-go v1.0.0
 	github.com/labstack/echo/v4 v4.12.0
+	github.com/monitor-io/monitorio-go v1.0.0
 )
 
 require (

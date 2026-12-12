@@ -3,8 +3,8 @@ module github.com/monitor-io/monitorio-go/gin
 go 1.21
 
 require (
-	github.com/monitor-io/monitorio-go v1.0.0
 	github.com/gin-gonic/gin v1.10.1
+	github.com/monitor-io/monitorio-go v1.0.0
 )
 
 require (
