@@ -1,0 +1,82 @@
+package monitoriofiber_test
+
+import (
+	"io"
+	"net"
+	"net/http"
+	"testing"
+
+	"github.com/gofiber/fiber/v2"
+
+	"github.com/monitor-io/monitorio-go"
+	monitoriofiber "github.com/monitor-io/monitorio-go/fiber"
+	"github.com/monitor-io/monitorio-go/monitoriotest"
+)
+
+// fasthttp serves connections on pooled worker goroutines, so the worker
+// that served one client's request serves another client's next. A
+// goroutine a handler started must not follow the worker into that request.
+func TestGoroutineOfOneRequestNeverResolvesToAnotherRequest(t *testing.T) {
+	for name, start := range map[string]func(func()){
+		"go statement": func(fn func()) { go fn() },
+		"monitorio.Go": monitorio.Go,
+	} {
+		t.Run(name, func(t *testing.T) {
+			sink := monitoriotest.NewServer(t)
+			inB, backgroundDone := make(chan struct{}), make(chan struct{})
+			var resolved, scopeOfA, scopeOfB *monitorio.Scope
+			app := fiber.New(fiber.Config{DisableStartupMessage: true})
+			app.Use(monitoriofiber.New())
+			app.Get("/a", func(c *fiber.Ctx) error {
+				monitorio.SetUser(monitorio.User{ID: "alice"})
+				scopeOfA = monitorio.CurrentScope()
+				start(func() {
+					defer close(backgroundDone)
+					<-inB
+					resolved = monitorio.CurrentScope()
+					monitorio.CaptureMessage("receipt job of alice failed")
+				})
+				return c.SendString("a")
+			})
+			app.Get("/b", func(c *fiber.Ctx) error {
+				monitorio.SetUser(monitorio.User{ID: "bob"})
+				scopeOfB = monitorio.CurrentScope()
+				close(inB)
+				<-backgroundDone
+				monitorio.CaptureMessage("bob's own event")
+				return c.SendString("b")
+			})
+			ln, err := net.Listen("tcp", "127.0.0.1:0")
+			if err != nil {
+				t.Fatal(err)
+			}
+			go app.Listener(ln)  //nolint:errcheck
+			defer app.Shutdown() //nolint:errcheck
+			for _, path := range []string{"/a", "/b"} {
+				// A new connection per request: two different clients.
+				client := &http.Client{Transport: &http.Transport{DisableKeepAlives: true}}
+				res, err := client.Get("http://" + ln.Addr().String() + path)
+				if err != nil {
+					t.Fatal(err)
+				}
+				io.Copy(io.Discard, res.Body)
+				res.Body.Close()
+			}
+
+			users := map[string]any{}
+			for _, ev := range sink.Events(t) {
+				user, _ := ev["user"].(map[string]any)
+				users[ev["message"].(map[string]any)["formatted"].(string)] = user["id"]
+			}
+			if resolved == scopeOfB || scopeOfA == scopeOfB {
+				t.Error("the goroutine of request A resolved to the scope of request B")
+			}
+			if name == "monitorio.Go" && (resolved != scopeOfA || users["receipt job of alice failed"] != "alice") {
+				t.Errorf("a goroutine started with monitorio.Go lost the scope of its request: user %v", users["receipt job of alice failed"])
+			}
+			if users["receipt job of alice failed"] == "bob" || users["bob's own event"] != "bob" {
+				t.Errorf("users by event: %v", users)
+			}
+		})
+	}
+}

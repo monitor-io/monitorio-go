@@ -1,0 +1,31 @@
+jobs:
+    replenishment-report:
+        schedule: '0 * * * *'
+    data-warehouse-exports:
+        schedule: '0 0 * * *'
+    welcome-email:
+        schedule: 'every 10 minutes'
+
+checks:
+    monitorio-homepage:
+        request:
+            url: 'https://monitor.io'
+        assertions:
+            - 'response.time < 2s'
+
+heartbeats:
+    production-deploy:
+        notify:
+            alerts:
+                - default
+            events:
+                complete: true
+errors:
+    billing-errors:
+        error:
+            apps:
+                - app_0123456789abcdef
+            level: [error, fatal]
+        assertions:
+            - error.new = 0
+            - error.group_count < 25 over 5 minutes
