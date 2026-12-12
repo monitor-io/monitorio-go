@@ -64,7 +64,7 @@ func TestIngestCredentials(t *testing.T) {
 		{"ing_abc123", "", "https://ingest.monitor.io/e", "https://ing_abc123@ingest.monitor.io/1"},
 		{" ing_abc123 ", "https://eu.cronitor.link/", "https://eu.cronitor.link/e", "https://ing_abc123@eu.cronitor.link/1"},
 		{"dev_key", "http://localhost:9100", "http://localhost:9100/e", "http://dev_key@localhost:9100/1"},
-		{"dev_key", "relay.example.com/cronitor/", "https://relay.example.com/cronitor/e", "https://dev_key@relay.example.com/cronitor/1"},
+		{"dev_key", "relay.example.com/monitorio/", "https://relay.example.com/monitorio/e", "https://dev_key@relay.example.com/monitorio/1"},
 		{"dev_key", "http://[::1]:9100", "http://[::1]:9100/e", "http://dev_key@[::1]:9100/1"},
 	}
 	for _, c := range valid {
@@ -76,10 +76,10 @@ func TestIngestCredentials(t *testing.T) {
 	invalid := []struct{ key, ingestURL string }{
 		{"", ""},
 		{"  ", ""},
-		{"https://abc@cronitor.link/1", ""},
-		{"abc@cronitor.link", ""},
+		{"https://abc@ingest.monitor.io/1", ""},
+		{"abc@ingest.monitor.io", ""},
 		{"abc\ndef", ""},
-		{"abc", "ftp://cronitor.link"},
+		{"abc", "ftp://ingest.monitor.io"},
 		{"abc", "https://"},
 		{"abc", "https://bad host"},
 	}
@@ -93,10 +93,10 @@ func TestIngestCredentials(t *testing.T) {
 func TestEventEnvelopeLayout(t *testing.T) {
 	payload := []byte(`{"event_id":"` + strings.Repeat("a", 32) + `","body":"café ☃"}`)
 	sentAt := time.Date(2026, 10, 29, 21, 0, 0, 123456000, time.FixedZone("CET", 3600))
-	raw := eventEnvelope(payload, strings.Repeat("a", 32), sentAt, "https://key@cronitor.link/1")
+	raw := eventEnvelope(payload, strings.Repeat("a", 32), sentAt, "https://key@ingest.monitor.io/1")
 
 	want := `{"event_id":"` + strings.Repeat("a", 32) + `","sent_at":"2026-10-29T20:00:00.123456Z",` +
-		`"sdk":{"name":"monitorio-go","version":"` + Version + `"},"dsn":"https://key@cronitor.link/1"}` + "\n" +
+		`"sdk":{"name":"monitorio-go","version":"` + Version + `"},"dsn":"https://key@ingest.monitor.io/1"}` + "\n" +
 		fmt.Sprintf(`{"type":"event","content_type":"application/json","length":%d}`, len(payload)) + "\n" +
 		string(payload) + "\n"
 	if string(raw) != want {
@@ -276,7 +276,7 @@ func TestSubmitWithoutIngestKeySendsNothingAndLogsOnce(t *testing.T) {
 func TestDSNAsIngestKeyIsInvalidAndReportedOnce(t *testing.T) {
 	srv := newTestServer(t, nil)
 	logs := captureLog(t)
-	IngestKey = "https://" + fakeIngestKey + "@cronitor.link/1"
+	IngestKey = "https://" + fakeIngestKey + "@ingest.monitor.io/1"
 
 	for i := 0; i < 3; i++ {
 		if ingest.submit(testEvent()) {
