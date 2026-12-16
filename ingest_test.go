@@ -231,7 +231,7 @@ func TestEventIsPostedGzippedWithSentryAuth(t *testing.T) {
 	wantHeaders := map[string]string{
 		"Content-Type":     "application/x-sentry-envelope",
 		"Content-Encoding": "gzip",
-		"User-Agent":       "monitorio-go",
+		"User-Agent":       userAgent,
 		"X-Sentry-Auth":    "Sentry sentry_key=" + fakeIngestKey + ", sentry_version=7, sentry_client=monitorio-go/" + Version,
 	}
 	for name, want := range wantHeaders {

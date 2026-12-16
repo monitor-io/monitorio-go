@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased
+
+- Send `User-Agent: monitorio-go/<version> (go/<go-version>; <os>/<arch>)` with every request, including error envelopes.
+
 ## 2.2.1
 
 - Clean up remaining test fixtures and docs.

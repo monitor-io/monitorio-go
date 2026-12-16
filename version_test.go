@@ -12,7 +12,8 @@ func TestVersionIsSemver(t *testing.T) {
 }
 
 func TestUserAgentCarriesVersion(t *testing.T) {
-	if want := "monitorio-go/" + Version; userAgent != want {
-		t.Fatalf("userAgent = %q, want %q", userAgent, want)
+	re := regexp.MustCompile("^monitorio-go/" + regexp.QuoteMeta(Version) + `\ \(go/[^;]+; [a-z]+/[A-Za-z0-9_]+\)$`)
+	if !re.MatchString(userAgent) {
+		t.Fatalf("userAgent = %q", userAgent)
 	}
 }
