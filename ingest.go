@@ -586,7 +586,7 @@ func postEnvelope(item queuedEvent, sentAt time.Time) (int, http.Header, error) 
 		}
 		req.Header.Set("Content-Type", "application/x-sentry-envelope")
 		req.Header.Set("Content-Encoding", "gzip")
-		req.Header.Set("User-Agent", sdkName)
+		req.Header.Set("User-Agent", userAgent)
 		req.Header.Set("X-Sentry-Auth", fmt.Sprintf("Sentry sentry_key=%s, sentry_version=7, sentry_client=%s/%s", item.creds.key, sdkName, Version))
 
 		client := ingestClient(item.timeout, envelopeRetries, retry)

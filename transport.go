@@ -1,13 +1,29 @@
 package monitorio
 
 import (
+	"fmt"
 	"io"
 	"net/http"
+	"runtime"
+	"strings"
 	"time"
 )
 
+// userAgent is monitorio-go/<version> (go/<go-version>; <os>/<arch>).
+var userAgent = buildUserAgent()
+
+func buildUserAgent() string {
+	arch := runtime.GOARCH
+	switch arch {
+	case "amd64":
+		arch = "x86_64"
+	case "386":
+		arch = "x86"
+	}
+	return fmt.Sprintf("monitorio-go/%s (go/%s; %s/%s)", Version, strings.TrimPrefix(runtime.Version(), "go"), runtime.GOOS, arch)
+}
+
 const (
-	userAgent           = "monitorio-go/" + Version
 	defaultMaxRetries   = 3
 	defaultRetryBackoff = 300 * time.Millisecond
 )

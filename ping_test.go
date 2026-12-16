@@ -34,7 +34,7 @@ func TestPingRequestDefaults(t *testing.T) {
 	if want := "/p/" + fakeAPIKey + "/" + fakeKey; r.Path != want {
 		t.Errorf("want path %s, got %s", want, r.Path)
 	}
-	if r.Header.Get("User-Agent") != "monitorio-go/"+Version {
+	if r.Header.Get("User-Agent") != userAgent {
 		t.Errorf("want User-Agent monitorio-go, got %q", r.Header.Get("User-Agent"))
 	}
 	if r.Header.Get("Authorization") != "" {

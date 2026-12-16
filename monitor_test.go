@@ -58,8 +58,8 @@ func TestFetchMonitor(t *testing.T) {
 	if got := r.Header.Get("Authorization"); got != basicAuth(fakeMonitorAPIKey) {
 		t.Errorf("want basic auth with api key as username, got %q", got)
 	}
-	if got := r.Header.Get("User-Agent"); got != "monitorio-go/"+Version {
-		t.Errorf("want User-Agent monitorio-go/%s, got %q", Version, got)
+	if got := r.Header.Get("User-Agent"); got != userAgent {
+		t.Errorf("want User-Agent %s, got %q", userAgent, got)
 	}
 	if got := r.Header.Get("Monitorio-Version"); got != "2020-10-01" {
 		t.Errorf("want Monitorio-Version header, got %q", got)
@@ -215,7 +215,7 @@ func TestPauseAndUnpause(t *testing.T) {
 	if reqs[0].Header.Get("Authorization") != basicAuth(fakeMonitorAPIKey) {
 		t.Error("pause must use basic auth")
 	}
-	if reqs[0].Header.Get("User-Agent") != "monitorio-go/"+Version {
+	if reqs[0].Header.Get("User-Agent") != userAgent {
 		t.Error("pause must send User-Agent")
 	}
 }
